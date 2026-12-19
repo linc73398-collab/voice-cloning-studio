@@ -1,0 +1,16 @@
+voxcpm==2.0.3
+transformers==4.57.6
+torchcodec==0.7.0
+safetensors==0.8.0
+markdown-it-py==4.0.0
+opencc-python-reimplemented==0.1.7
+fastapi==0.168.0
+uvicorn==0.56.0
+python-multipart==0.0.34
+hdbscan==0.8.44
+modelscope==1.40.3
+wetext==0.2.1
+numpy==2.4.6
+soundfile==0.14.0
+filelock==4.5.3
+pillow==12.3.0

@@ -1,0 +1,78 @@
+.venv/
+__pycache__/
+tools/
+models/
+cache/
+data/
+logs/
+outputs/
+*.zip
+.restore-*/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Runtime
+tools/
+models/
+cache/
+data/
+logs/
+outputs/
+temp/
+tmp/
+
+# Private audio and video
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+*.ogg
+*.opus
+*.mp4
+*.mov
+*.mkv
+*.webm
+
+# Model weights
+*.pth
+*.pt
+*.safetensors
+*.onnx
+*.bin
+*.ckpt
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Archives
+*.zip
+*.rar
+*.7z
+*.download
+
+# Experiments and private customer data
+experiments/
+clients/
+samples/
+backups/
+delivery/
+diagnostics/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>声音克隆工作台技术与许可证</title><style>
+:root{color-scheme:light;--ink:#172823;--muted:#4c6359;--accent:#08654f;--line:#d8e4dc;
+font:16px/1.7 "Microsoft YaHei UI","Segoe UI",sans-serif;background:#f3f7f4;color:var(--ink)}
+*{box-sizing:border-box}
+body{margin:auto;padding:34px max(20px,4vw);max-width:1240px;display:grid;
+grid-template-columns:245px minmax(0,1fr);gap:30px}
+nav{position:sticky;top:26px;align-self:start;max-height:calc(100vh - 52px);overflow:auto;
+padding:20px;background:#fff;border:1px solid var(--line);border-radius:14px}
+nav strong{display:block;margin-bottom:10px}nav a{display:block;padding:5px 0}
+main{min-width:0}
+section{background:white;border:1px solid var(--line);border-radius:14px;
+margin-bottom:22px;padding:22px clamp(16px,4vw,38px);scroll-margin-top:22px}
+a{color:var(--accent);text-underline-offset:3px}a:focus-visible{outline:2px solid #08654f}
+h1,h2,h3{line-height:1.3}h1,h2{font-size:clamp(23px,4vw,31px);margin-top:.3em}
+h3{font-size:19px;margin-top:1.4em}pre{overflow:auto;padding:15px;background:#edf4ef;border-radius:8px}
+code{font-family:Consolas,monospace;overflow-wrap:anywhere}
+table{display:block;overflow-x:auto;border-collapse:collapse;max-width:100%}
+th,td{min-width:115px;text-align:left;padding:7px 10px;border:1px solid var(--line)}
+th{background:#edf4ef}li{margin:.24em 0}
+@media(max-width:780px){body{display:block;padding:14px}nav{position:static;margin-bottom:14px;max-height:none}}
+</style></head><body><nav aria-label="手册目录"><strong>声音克隆工作台技术与许可证</strong><a href="#third-party">第三方许可证</a><a href="#developer">开发与复现</a><a href="使用手册.html">返回使用手册</a></nav><main><section id="third-party"><h2>第三方许可证与版权声明</h2>
+<p>本目录保留第三方原文及来源。应用 ZIP 中随附的是应用源码、脚本、文档与许可证。安装器按需获取依赖、模型和媒体工具。版权归各上游著作权人。</p>
+<table>
+<thead>
+<tr>
+<th>技术组件</th>
+<th>许可与来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenBMB VoxCPM 及 VoxCPM2 权重</td>
+<td>Apache-2.0。保留 <code>Apache-2.0.txt</code> 和上游声明。 <a href="https://github.com/OpenBMB/VoxCPM">代码</a> · <a href="https://huggingface.co/openbmb/VoxCPM2">权重</a></td>
+</tr>
+<tr>
+<td>ModelScope 与 ZipEnhancer base</td>
+<td>Apache-2.0。降噪模型归模型卡所列权利人。 <a href="https://www.modelscope.cn/models/iic/speech_zipenhancer_ans_multiloss_16k_base/feedback">模型卡</a> · <a href="https://github.com/modelscope/modelscope">ModelScope 源码</a></td>
+</tr>
+<tr>
+<td>WeTextProcessing</td>
+<td>Apache-2.0。 <a href="https://github.com/wenet-e2e/WeTextProcessing">源码</a></td>
+</tr>
+<tr>
+<td>OpenAI Whisper 权重与 ggml-org whisper.cpp</td>
+<td>MIT。Copyright (c) 2022 OpenAI。whisper.cpp 归该项目许可原文中的著作权人。 <a href="https://github.com/openai/whisper/blob/main/LICENSE">Whisper 代码与权重许可</a> · <a href="https://github.com/ggml-org/whisper.cpp/blob/v1.9.1/LICENSE">whisper.cpp 许可</a> · <a href="https://huggingface.co/ggerganov/whisper.cpp">权重转换出处</a></td>
+</tr>
+<tr>
+<td>FFmpeg</td>
+<td>上游基础为 LGPL，具体可执行构建可能因启用组件采用 GPL。保留验收使用的 Windows 构建附带许可证。当前 ZIP 不随附其二进制文件。 <a href="https://www.ffmpeg.org/legal.html">FFmpeg 许可说明</a> · <a href="https://www.gyan.dev/ffmpeg/builds/">Windows 构建来源与对应源码说明</a></td>
+</tr>
+<tr>
+<td>PyTorch、Torchaudio 及 CUDA 运行组件</td>
+<td>PyTorch 源码为 BSD 风格许可，附带第三方声明。CUDA 运行库及驱动依各自条款，模板 ZIP 不重新分发。 <a href="https://github.com/pytorch/pytorch/blob/v2.8.0/LICENSE">PyTorch 许可</a> · <a href="https://github.com/pytorch/audio/blob/v2.8.0/LICENSE">Torchaudio 许可</a> · <a href="https://docs.nvidia.com/cuda/eula/">CUDA 许可</a></td>
+</tr>
+<tr>
+<td>Transformers、Safetensors、FastAPI、Uvicorn、Pillow、SoundFile、OpenCC Python</td>
+<td>按所附上游许可原文保留版权。进一步再分发依赖时，以具体版本的 wheel 内 <code>.dist-info</code> 或上游 LICENSE、NOTICE 为准。</td>
+</tr>
+</tbody>
+</table>
+<p>交付方在更换装机来源、重新包装二进制或提供离线一体包时，应重新审查实际组件和版本，保留所需署名、声明和来源方式。测试使用的合成音工具为验收专用，未纳入应用和交付 ZIP。</p>
+</section><section id="developer"><h2>技术构成与复现</h2>
+<p>本页面向开发和维护。模板使用 VoxCPM 2.0.3 与 VoxCPM2、ZipEnhancer、WeTextProcessing、Whisper.cpp、本地中文识别权重及 FFmpeg。Windows 和 Linux 引擎采用 PyTorch 2.8.0，安装脚本根据 NVIDIA 驱动存在情况选用 CUDA 12.8 或 CPU 构建。运行期间引擎和文本规范化使用本地缓存，FFmpeg 和 ASR 使用进程调用。</p>
+<p>原有 <code>model_loader.py</code>、<code>preprocess.py</code>、<code>quality_check.py</code> 和生成流水线保留了推理函数、低显存策略、分段、转写比对和音频处理算法。模板更改了实例数据目录和入口校验，新增逐档案授权状态、品牌管理、客户打包和 MP3 来源元信息。</p>
+<ul>
+<li>公开代码与权重由安装脚本下载。环境报告可运行 <code>scripts/generate.py --doctor</code> 获得；此命令面向维护人员。模型运行版本和调用参数写在生成任务日志中。</li>
+<li>比较版本时使用同一公开或测试专用合成录音、文本、随机种子、ASR权重、驱动和参数。输出 MP3 标签因任务号而异，比较引擎片段 WAV 或解码出的 PCM。</li>
+<li>暖安装可复用项目自己的公共资源文件。若使用离线分发，另行审核二进制、系统运行时和权重的具体许可；本项目的基础 ZIP 不打包这些资产。</li>
+<li>客户授权录音的输入、输出、品牌、日志、缓存和系统配置必须留在对应实例目录。工作台设计为单人或受信用户的独立实例。</li>
+</ul>
+</section></main></body></html>

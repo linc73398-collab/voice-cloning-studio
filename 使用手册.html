@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>声音克隆工作台使用手册</title><style>
+:root{color-scheme:light;--ink:#172823;--muted:#4c6359;--accent:#08654f;--line:#d8e4dc;
+font:16px/1.7 "Microsoft YaHei UI","Segoe UI",sans-serif;background:#f3f7f4;color:var(--ink)}
+*{box-sizing:border-box}
+body{margin:auto;padding:34px max(20px,4vw);max-width:1240px;display:grid;
+grid-template-columns:245px minmax(0,1fr);gap:30px}
+nav{position:sticky;top:26px;align-self:start;max-height:calc(100vh - 52px);overflow:auto;
+padding:20px;background:#fff;border:1px solid var(--line);border-radius:14px}
+nav strong{display:block;margin-bottom:10px}nav a{display:block;padding:5px 0}
+main{min-width:0}
+section{background:white;border:1px solid var(--line);border-radius:14px;
+margin-bottom:22px;padding:22px clamp(16px,4vw,38px);scroll-margin-top:22px}
+a{color:var(--accent);text-underline-offset:3px}a:focus-visible{outline:2px solid #08654f}
+h1,h2,h3{line-height:1.3}h1,h2{font-size:clamp(23px,4vw,31px);margin-top:.3em}
+h3{font-size:19px;margin-top:1.4em}pre{overflow:auto;padding:15px;background:#edf4ef;border-radius:8px}
+code{font-family:Consolas,monospace;overflow-wrap:anywhere}
+table{display:block;overflow-x:auto;border-collapse:collapse;max-width:100%}
+th,td{min-width:115px;text-align:left;padding:7px 10px;border:1px solid var(--line)}
+th{background:#edf4ef}li{margin:.24em 0}
+@media(max-width:780px){body{display:block;padding:14px}nav{position:static;margin-bottom:14px;max-height:none}}
+</style></head><body><nav aria-label="手册目录"><strong>声音克隆工作台使用手册</strong><a href="#readme">导航</a><a href="#start">安装与使用</a><a href="#hardware">配置与算力</a><a href="#cloud">云算力部署</a><a href="#customer">客户定制与交付</a><a href="#troubleshoot">常见问题与故障排查</a><a href="#legal">商业使用与合规</a><a href="#skill">Codex 定制</a><a href="#verification">实际验收报告</a><a href="技术与许可证.html">技术与许可证</a></nav><main><section id="readme"><h1>声音克隆工作台 · 通用模板</h1>
+<p>本地运行的声音档案管理与口播生成工具。首次打开的声音库为空，请先导入本人录音或明确获得授权的素材。使用单独目录安装，每个客户使用自己的实例。</p>
+<p><strong>Windows 起步</strong>　完整解压 ZIP，双击 <code>install.bat</code>，安装成功后双击 <code>start.bat</code>。Windows 会打开当前工作台页面。默认地址为 <code>http://127.0.0.1:8765/</code>。端口已占用时，请使用启动窗口显示的地址。运行期间保持该窗口开启。</p>
+<p><strong>打开说明</strong>　在资源管理器里双击同目录的 <code>使用手册.html</code>。它可以在普通浏览器中离线阅读，安装前也能打开。工作台启动后可从侧栏进入同一手册。</p>
+<table>
+<thead>
+<tr>
+<th>需要完成</th>
+<th>阅读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>录音准备、长文配音和逐段修正</td>
+<td><a href="#start">声音克隆工作台使用教程</a></td>
+</tr>
+<tr>
+<td>选择本机或云端</td>
+<td><a href="#hardware">电脑配置与算力选择指南</a></td>
+</tr>
+<tr>
+<td>安装云端和从本地连接</td>
+<td><a href="#cloud">云算力部署教程</a></td>
+</tr>
+<tr>
+<td>客户定制、独立打包、备份和恢复</td>
+<td><a href="#customer">客户专属声音工作台定制与交付教程</a></td>
+</tr>
+<tr>
+<td>安装、端口和配音错误</td>
+<td><a href="#troubleshoot">常见问题与故障排查</a></td>
+</tr>
+<tr>
+<td>声音授权、数据和发布规范</td>
+<td><a href="#legal">商业使用授权与合规说明</a></td>
+</tr>
+<tr>
+<td>由 Codex 完成本地制作与交付</td>
+<td><a href="#skill">SKILL.md</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="技术与许可证.html#third-party">第三方许可证与版权声明</a> · <a href="技术与许可证.html#developer">开发者技术信息</a></p>
+<p>使用 Codex 定制时，将解压后的项目设为工作目录，并让 Codex 读取同目录的 <code>SKILL.md</code>。该说明使用项目中随附的脚本和教程。</p>
+</section><section id="start"><h2>声音克隆工作台使用教程</h2>
+<h3>安装与首次启动</h3>
+<ol>
+<li>解压整个 ZIP 到有写入权限的目录，例如给每个工作台建立一个独立文件夹。首次安装需要联网下载公开运行组件，建议预留 35 GiB 空间。</li>
+<li>双击 <code>install.bat</code>，等待“安装完成”。安装期间可以查看 <code>logs/install.log</code>。随后双击 <code>start.bat</code>，等待浏览器打开工作台。默认端口为 8765，若已被占用，请使用启动窗口显示的地址。</li>
+<li>保持启动窗口开启。重启电脑后双击 <code>start.bat</code>，此前保存的档案和品牌会继续使用。</li>
+</ol>
+<h3>准备并创建声音档案</h3>
+<ul>
+<li>用手机或麦克风在安静房间录一段约 8–20 秒的连续自然讲话。保持麦克风距离稳定。单人、无音乐、无混响，优先用 WAV 或清晰的原始录音。</li>
+<li>在「声音档案」勾选授权确认，再上传。支持 WAV、MP3、M4A、AAC、FLAC、OGG、OPUS 等常见格式，单文件最多 100 MB，参考音频最长 120 秒。</li>
+<li>查看时长、电平和疑似削波或底噪提醒，然后实际播放参考录音。底噪提醒是信号估计，讲话几乎没有停顿时也可能触发。</li>
+<li>可修改档案名称。如果使用「极限克隆」，点击「本地识别」，对原录音校对每个字，再点击「保存原文」。</li>
+<li>点击「设为默认」后，新打开页面和命令行默认选此档案。多个档案拥有各自的参数、参考原文及预设。</li>
+</ul>
+<h3>调试声音</h3>
+<table>
+<thead>
+<tr>
+<th>调节</th>
+<th>实际操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模式</td>
+<td>极限克隆沿用参考讲话的音色和节奏，需要准确原文。可控克隆在保留音色的同时接收自然语言指令。</td>
+</tr>
+<tr>
+<td>情绪、语气和自然度</td>
+<td>可控模式可写「像和朋友说话，语气放松，结尾自然收住」。先用「测试文案」试听。</td>
+</tr>
+<tr>
+<td>停顿、发音和重音</td>
+<td>用文案标点和分句表达停顿，可控模式可描述需要强调的词。遇到专有名词，检查读法后在配音稿中写出读音。在极限模式中用参考录音示范节奏。当前没有独立的精确时长、字典或逐字重音控制。</td>
+</tr>
+<tr>
+<td>速度</td>
+<td>默认后期倍率为 1.0。需要接近原始语速时保留默认。小幅偏差可尝试 1.05 或 0.95，倍率作用于合并后的音频。自然语言语速指令受模型和录音影响。</td>
+</tr>
+<tr>
+<td>生成质量</td>
+<td>开启参考降噪和文本规范化，引导强度默认 1.8，迭代默认 30。先保持默认，再一次只调一项。危及清晰度的爆音和混响优先重录。</td>
+</tr>
+</tbody>
+</table>
+<p>点击「保存到所选档案」保存调试结果。在「声音预设」可继续保存多套适用于该档案的参数。应用预设后，如需下次自动生效，再保存到所选档案。</p>
+<h3>长篇口播、试听和导出</h3>
+<ol>
+<li>选择声音档案，粘贴文案或导入 UTF-8 TXT / Markdown。标点决定可用的分句位置。较长文案自动分段。</li>
+<li>点击「生成配音」并查看进度。通过质检的片段会保留。所有片段通过后，工作台按原顺序自动合并并导出完整 MP3。</li>
+<li>到「生成记录」展开某一段，可以试听、查看转写和异常原因、重新生成该段。中断后点「续跑任务」。旧任务沿用创建时的声音和参数，调好新参数后另建任务。</li>
+<li>从结果卡下载「整篇 MP3」。也可在当前独立目录的 <code>outputs/</code> 打开文件。启用「保留合并 WAV」可以同时保留合并 WAV，WAV 是原始合并轨，后期倍率和响度处理体现在 MP3 中。</li>
+<li>正式发布前试听完整音频，核对多音字、专有名词和停顿，并在发布渠道上声明 AI 合成。</li>
+</ol>
+<p>删除档案会删除该实例关联的任务快照和参考音频。已导出的 MP3、WAV、外部下载及备份需要另行清理。</p>
+</section><section id="hardware"><h2>电脑配置与算力选择指南</h2>
+<p>安装容量会随依赖和缓存改变。本次 Windows x64 验收使用一张 RTX 5060 Ti（约 8 GiB 显存）和约 32 GiB 物理内存。默认参数下，短句任务的进程显存峰值为已分配约 4.95 GiB、框架保留约 5.00 GiB。操作系统及其他程序占用另计。</p>
+<p>验收目录的运行环境、权重和工具合计约 13.4 GiB，安装缓存和预置轮子另约 11.4 GiB。这里统计文件逻辑大小，安装临时文件、硬链接和长文输出会改变磁盘实际占用。以下分档仍是选型估算，显存实测适用范围仅为上述主机。</p>
+<table>
+<thead>
+<tr>
+<th>档位</th>
+<th>GPU / 显存</th>
+<th>物理内存</th>
+<th>可用 SSD 空间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU 备用，最低估算</td>
+<td>可无 NVIDIA 显卡，长篇耗时预计明显更高</td>
+<td>16 GiB 起，优先 24 GiB 以上</td>
+<td>30 GiB 起</td>
+</tr>
+<tr>
+<td>本地推荐</td>
+<td>优先用约 8 GiB 或以上的 NVIDIA 显卡。生成前关闭占用显存的软件</td>
+<td>32 GiB，估算</td>
+<td>35–45 GiB，估算</td>
+</tr>
+<tr>
+<td>高频使用，估算</td>
+<td>12–16 GiB 或以上 NVIDIA 显卡</td>
+<td>32–64 GiB</td>
+<td>40 GiB 以上</td>
+</tr>
+</tbody>
+</table>
+<h4>检查你的电脑</h4>
+<ul>
+<li>Windows 打开任务管理器的「性能」，记下内存、GPU 型号和专用 GPU 内存。文件资源管理器查看安装盘可用空间。</li>
+<li>在工作台侧栏查看显存占用、内存和安装盘空间。显存使用包含其他应用。</li>
+<li>安装后，先在默认设置下跑一个 30 字左右的短句。只看硬件型号无法确认驱动能否跑起来。显存紧张时先关其他 GPU 程序，再尝试自动设备模式。</li>
+<li>Windows CPU 备用及其他型号的速度和最低可用内存需要按实际验收。云端优先选 NVIDIA 且能运行 <code>nvidia-smi</code> 的单卡实例。短句验收后再扩大到长文。</li>
+<li>时间和费用由语速、迭代次数、重试、显卡、参考长度和云平台费率决定。用同一文案实测「总耗时 ÷ 生成音频时长」，作为自己的排期依据。</li>
+</ul>
+<p>验收记录中列有本次测试主机和真实生成结果。推荐数值不构成速度承诺。</p>
+</section><section id="cloud"><h2>云算力部署教程</h2>
+<h3>选择实例</h3>
+<p>选支持 NVIDIA GPU 的 Linux x86-64 实例，优先选带驱动的镜像。试用前检查平台的 GPU、磁盘、快照和公网地址计费项，准备自己的账号与 SSH 密钥。使用独立实例给每位客户部署。</p>
+<h3>云端安装</h3>
+<ol>
+<li>
+<p>解压模板，把源码目录传到自己或客户授权的服务器。基础 ZIP 没有音频。若要在远端使用某人的录音，先取得允许储存于该云服务的授权。</p>
+</li>
+<li>
+<p>对 Debian 或 Ubuntu 的镜像，可在具备管理员权限时安装系统工具。其他发行版使用相应包管理器。</p>
+<pre><code class="language-bash">sudo apt-get update
+sudo apt-get install -y ca-certificates curl ffmpeg git build-essential cmake libsndfile1
+nvidia-smi
+cd ~/voice-studio-template
+bash install-linux.sh
+</code></pre>
+</li>
+<li>
+<p>安装结果写入 <code>logs/install.log</code>，环境检测写入 <code>logs/environment.json</code>。需要给多人服务时，为每位客户分配独立系统账号与数据目录，优先使用独立虚拟机和独立卷。</p>
+</li>
+</ol>
+<h3>启动、登录与本地访问</h3>
+<p>在云端项目目录运行 <code>bash start-linux.sh</code>。按提示设置本次进程使用的工作台密码，至少 16 个字符，账户名为 <code>studio</code>。工作台监听远端回环地址。防火墙只需允许受控的 SSH 来源，保持 8765 不对公网开放。</p>
+<p>在自己电脑打开 PowerShell，替换示例中的账号与主机：</p>
+<pre><code class="language-powershell">ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:18765:127.0.0.1:8765 云端账号@云主机
+</code></pre>
+<p>保留 SSH 和服务窗口，在本地浏览器访问 <a href="http://127.0.0.1:18765/">远程工作台</a> 并登录。浏览器运行在本机，录音、转写和推理运行在远端实例。另开一条本地工作台时，可以把本机端口留为 8765。该连接方式使用远端工作台的档案和配置。本机与远端需要通过备份或客户交付包显式迁移数据。</p>
+<h3>停机和费用</h3>
+<p>生成结束后下载所需音频，停掉工作台进程，再在云平台控制台停机或释放 GPU，确认 GPU 费用已停止。磁盘、快照和保留公网地址可能继续计费，以云平台账单项为准。按权利人约定清理远端录音、转写和任务输出，客户留存所需备份应由客户控制。</p>
+</section><section id="customer"><h2>客户专属声音工作台定制与交付教程</h2>
+<h3>创建和定制</h3>
+<ol>
+<li>每位客户解压一份空白模板，使用独立目录。由有权限的账户为各客户设置独立的操作系统文件权限。云端优先使用独立虚拟机、独立数据卷和不同登录密码。</li>
+<li>确认录音使用授权、输出用途、部署位置、处理期限及删除约定后，在客户实例导入录音。核对原文并在「测试文案」试跑，保存调好的默认参数和预设。</li>
+<li>在「品牌设置」填工作台名称、短品牌名、品牌说明和主题色，上传有权使用的 Logo。点击保存。参考录音和成品均属于当前独立实例。</li>
+</ol>
+<h3>打包一位客户</h3>
+<p>以下命令在客户目录的 PowerShell 中运行。完成工作台内的配置后先关闭工作台，再执行。保留生成的 ZIP 时，请给压缩包配置单独受控的传输渠道和存储保护。</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -X utf8 scripts\package_data.py voices
+.\.venv\Scripts\python.exe -X utf8 scripts\package_data.py customer 客户交付.zip --voice 实际档案ID
+</code></pre>
+<p>客户包包括源码、说明、品牌、选中档案的标准化参考音频、参考原文和参数预设。历史任务、旧输出、安装缓存、其他档案及账号密码不在包内。客户解压后运行安装，再启动工作台。验证只显示该客户档案后，由客户现场生成短句并下载整篇 MP3。</p>
+<p>Linux 使用 <code>.venv/bin/python -X utf8 scripts/package_data.py …</code>。如只需重新交付空模板，使用 <code>blank 空白模板.zip</code>，无需指定档案。</p>
+<h3>备份、恢复和维护</h3>
+<ol>
+<li>停止工作台，在原实例执行 <code>scripts/package_data.py backup 声音档案备份.zip</code>，保留品牌、全部授权档案及其原始录音、参数和原文。历史任务及成品另行备份。</li>
+<li>解压一份空白模板并安装。在新实例用同一个工具执行 <code>scripts/package_data.py restore 声音档案备份.zip</code>。恢复要求空白 <code>data/</code>，当前已有资料的实例应先保留，避免覆盖。</li>
+<li>重启新实例，检查默认档案、品牌、音质试听与短句导出。切换新旧版本前保留有效备份。保留两套实例时分别使用不同端口。</li>
+<li>客户撤回授权时停止使用声音，并按约定清除本机与云端的原始档案、项目输出、备份和已交付副本。</li>
+</ol>
+</section><section id="troubleshoot"><h2>常见问题与故障排查</h2>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>检查和处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>重启后网页打不开</td>
+<td>到解压目录双击 <code>start.bat</code>，等待浏览器打开。也可把启动窗口显示的地址复制到浏览器。关闭手动启动的命令窗口会停止服务。</td>
+</tr>
+<tr>
+<td>双击安装文件后无窗口，或预览里的链接打不开</td>
+<td>在 Windows 资源管理器中先对 ZIP 选择「全部解压缩」，再从解压目录双击 <code>install.bat</code>。查看说明可直接打开同目录的 <code>使用手册.html</code>。仍有问题时，在解压目录的地址栏输入 <code>cmd</code> 后回车，再运行 <code>install.bat</code>，窗口会保留错误。</td>
+</tr>
+<tr>
+<td>安装失败</td>
+<td>查看 <code>logs/install.log</code> 末尾。检查系统位数、项目是否已完整解压、写权限、网络和剩余空间。修复后重新运行安装，成功下载的组件会复用。</td>
+</tr>
+<tr>
+<td>8765 端口已占用</td>
+<td>双击 <code>start.bat</code> 会优先复用当前实例，或在 8765 至 8770 中选择空闲端口。以窗口显示的地址为准。也可执行 <code>start.bat -Port 8876</code> 指定端口。</td>
+</tr>
+<tr>
+<td>找不到声音档案</td>
+<td>在「声音档案」确认授权并上传。点击「设为默认」，或在配音面板选择本次要用的档案。</td>
+</tr>
+<tr>
+<td>录音无法读取</td>
+<td>优先用 WAV 或 MP3，确保带音轨且未超 100 MB、120 秒。出现底噪、爆音或电平过低时，裁剪干净片段或重新录音。</td>
+</tr>
+<tr>
+<td>声音不自然或太快</td>
+<td>缩短声音指令，检查参考本身是否有夸张语调。先用短文和默认引导、迭代参数试听。尝试调整标点或小幅改变后期速度。</td>
+</tr>
+<tr>
+<td>极限克隆读错</td>
+<td>校对参考原文，保留原录音的实际读法。核实多音字、数字和专有名词。参考录音里多余话语同样需要正确处理。</td>
+</tr>
+<tr>
+<td>某段质检失败</td>
+<td>展开「生成记录」的失败段，核对试听、转写和原因。点击「重新生成此段」，通过质检后会自动重新合并。日志位于 <code>logs/</code>。</td>
+</tr>
+<tr>
+<td>显存不足</td>
+<td>关掉其他 GPU 程序，短文重试。必要时切换 CPU 或部署云端。已有任务保留创建时的设备和参数，切换后请创建新任务。</td>
+</tr>
+<tr>
+<td>下载的音频在哪</td>
+<td>从结果卡下载的文件在浏览器下载目录，也能在工作台实例的 <code>outputs/</code> 查看已导出文件。</td>
+</tr>
+<tr>
+<td>云端连接失败</td>
+<td>确认服务器工作台还在运行，SSH 隧道未退出，本地端口未占用。工作台使用账号 <code>studio</code> 和启动时的密码。</td>
+</tr>
+</tbody>
+</table>
+<p>提供技术支持时，优先分享报错的最小片段。日志和任务目录可能含可识别信息、文件名和文案。</p>
+</section><section id="legal"><h2>商业使用授权与合规说明</h2>
+<h3>录音与声音授权</h3>
+<ul>
+<li>在中国大陆，自然人声音保护参照肖像权保护的有关规定。 <a href="https://www.cac.gov.cn/2020-06/01/c_15925617772683193.htm">《中华人民共和国民法典》第 1023 条</a></li>
+<li>使用本人录音，或从实际声音权利人获得可核验的明确授权。客户给出文件并不等于拥有录音里所有声音的商用权。</li>
+<li>授权记录建议覆盖合成及商业用途、发布渠道、可接受的内容范围、部署地点、使用期限、转交范围与撤回程序。客户交付前核对录音、品牌、文案及其他素材的权利。</li>
+<li>界面勾选用于确认操作者的声明，书面授权或其他可核验记录应另行保存。禁止冒充他人、欺骗受众、伪造证据或绕过当事人授权。</li>
+</ul>
+<h3>隐私与交付</h3>
+<ul>
+<li>本地实例把声音、原文、任务和输出写在其安装目录。远程模式下这些数据位于所连接的云服务器。使用第三方基础设施前，应令声音权利人知晓存储地点、处理者和期限。</li>
+<li>每个客户使用独立实例及独立权限。交付包中的录音本身可以被使用和复制，应以受控渠道加密传输并另外交付密码。不要把包含录音的实例或备份当作公开模板。</li>
+<li>客户撤回授权后，停止生成，按约定清理任务、历史导出、备份和远端磁盘。记录已交付副本的撤回操作。</li>
+</ul>
+<h3>发布标识与第三方许可</h3>
+<ul>
+<li>工作台在结果卡显示「AI 合成音频」，并写入通用 MP3 元信息和任务编号。发布时应显著声明 AI 合成并使用发布平台的标识功能。适用中国网络信息服务场景时，应另行核实适用的显式、隐式标识、技术标准与平台规范。模板的通用 MP3 标签无法替代专项标准验收。 <a href="https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm">人工智能生成合成内容标识办法</a></li>
+<li>主要引擎和降噪权重采用允许商业使用的开放许可，声音和品牌的授权仍需单独取得。模板选择安装时拉取上游组件，不把外部权重、驱动、运行库或二进制放进交付 ZIP。若自行再分发这些组件，应保留其许可与声明，并按所用构建履行相应义务。 <a href="技术与许可证.html#third-party">第三方许可证与版权声明</a></li>
+<li>公开运营、多租户接入、媒体投放或受监管行业应按实际部署地区、分发平台和合同单独核对业务要求。</li>
+</ul>
+</section><section id="skill"><h2>声音克隆工作台模板</h2>
+<p>在此目录或用户明确指定的模板副本中工作。每个客户使用独立目录和权限。原工作台及其声音、账号、参数和任务禁止作为模板输入。未得到权利明确的授权前，不导入真人声音。云部署前确认录音允许在目标环境处理。</p>
+<h3>创建并调试</h3>
+<ol>
+<li>解压空白模板到新目录。Windows 运行 <code>install.bat</code> 和 <code>start.bat</code>，按 <a href="#start">使用教程</a> 导入素材并确认授权。安装使用项目自己的运行环境。</li>
+<li>选择档案。可控模式编辑真实的声音指令，极限模式校对参考原文。初次用默认引导 1.8、迭代 30、参考降噪和文本规范化开启试跑。用用户认可的短文试听，调整并保存到档案。</li>
+<li>在界面提交正式文案，或调用 <code>.venv\Scripts\python.exe -X utf8 scripts\generate.py --input 文案.txt --voice 档案ID</code>。Linux 使用 <code>.venv/bin/python</code>。CLI 以 JSON 报告任务和绝对输出路径，有 MP3 且状态为 <code>complete</code> 才可报告成功。用 <code>--resume 任务ID</code> 继续，<code>--segment 段号</code> 重生某段。</li>
+<li>到「品牌设置」配置工作台信息。交付前运行短句和一份能跨段的真实测试，检查质检报告、完整 MP3、单段试听和重生。只有测试通过的环境才能标为实测。</li>
+</ol>
+<h3>部署与交付</h3>
+<ul>
+<li>Windows、本机使用见 <a href="#start">使用教程</a>。云端按 <a href="#cloud">部署教程</a> 从本地建立 SSH 隧道并使用工作台密码。勿开放工作台端口到公网。</li>
+<li>在停止实例后用 <code>scripts/package_data.py voices</code> 获取档案 ID，再用 <code>customer 交付.zip --voice ID</code> 只打包指定档案。通用发布用 <code>blank</code>。用 <code>backup</code> 和 <code>restore</code> 备份或恢复，恢复只进入空白实例。操作示例与权限交接见 <a href="#customer">客户交付教程</a>。</li>
+<li>解压交付包到新的目录，核对仅有预期档案，再运行启动与导出测试。报告实测内容及限制。终端用户材料使用通用引擎名称，保留第三方声明并阅读 <a href="#legal">商业合规说明</a>。</li>
+</ul>
+</section><section id="verification"><h2>声音克隆工作台 · 实际验收报告</h2>
+<p>验收日期　2026-12-13<br />
+验收平台　Windows x64，Python 3.11，NVIDIA GeForce RTX 5060 Ti（8151 MiB），物理内存 31.8 GiB</p>
+<h3>方法与结果</h3>
+<p>在独立目录新建运行环境，安装公开 Python 依赖。公开权重、音频工具和 GPU 运行包预先复制到测试实例，以复用本机已有下载；运行只从测试实例读取这些资产。验收录音是离线生成的 10.72 秒普通话合成测试音，不涉及真人声音，也无需把声料发往外部服务。</p>
+<table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>实际观察</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>初始状态</td>
+<td>默认档案为空，生成记录为空。未选档案提交配音返回明确提示。不确认授权时，接口拒绝上传。</td>
+</tr>
+<tr>
+<td>声音档案</td>
+<td>导入两个样本，可改名、试听、保存参考原文和分别保存配置。两个档案的参数和声音预设互不覆盖。</td>
+</tr>
+<tr>
+<td>默认参数</td>
+<td>页面读回引导 1.8、迭代 30，降噪与文本规范化开启。真实推理日志验证参数传入，已增强参考文件与输入参考文件的校验值不同。</td>
+</tr>
+<tr>
+<td>短句生成</td>
+<td>GPU 生成 4.80 秒 48 kHz、320 kbps MP3，浏览器识别出 4.80 秒且播放器已加载。提交后约 151 秒，包括冷启动、推理及质检。</td>
+</tr>
+<tr>
+<td>跨段生成与合并</td>
+<td>215 字文案切为 139、76 字两段，均通过自动质检。输出 36.00 秒整篇 MP3，可分别获取片段，约 260 秒完成。</td>
+</tr>
+<tr>
+<td>指定片段重生</td>
+<td>单独重生第 2 段后约 127 秒再次导出整篇。通过逐字节比较确认第一段 WAV 保持一致。</td>
+</tr>
+<tr>
+<td>参考音质提醒</td>
+<td>测得峰值 −0.5 dBFS、平均电平 −18.9 dBFS。页面对可能的底噪给出试听提醒。</td>
+</tr>
+<tr>
+<td>品牌与独立交付</td>
+<td>验证品牌名称、短名、色值和 Logo。客户 ZIP 只含指定档案、参数、预设和品牌。另一档案、原始上传副本及历史不随客户包分发。</td>
+</tr>
+<tr>
+<td>备份恢复</td>
+<td>备份包含两个档案、参考与原始录音及品牌设置。备份恢复到空目录后，原默认档案和预设可读。向已有数据的实例恢复被拒绝。</td>
+</tr>
+<tr>
+<td>远程登录逻辑</td>
+<td>测试客户端验证页、脚本和私有 API 未登录返回 401。错误主机名被拒绝，写请求缺少规定的工作台标头时返回 403。</td>
+</tr>
+<tr>
+<td>资源占用</td>
+<td>实测任务显存框架分配峰值 5064 MiB、保留峰值 5124 MiB。运行环境、权重和工具的文件逻辑大小约 13.4 GiB。</td>
+</tr>
+<tr>
+<td>声音链路保留</td>
+<td>推理加载器、分段和质量检测源码与原版逐字节一致。测试样本实际走降噪、分段、质检、原有音频处理和整篇编码链路。</td>
+</tr>
+<tr>
+<td>交付清洁度</td>
+<td>对空白压缩包逐项检查。未打包任何声音、旧配置、任务、账号、密钥、环境文件或外部二进制。</td>
+</tr>
+</tbody>
+</table>
+<h3>验收边界</h3>
+<ul>
+<li>上游二进制与模型使用已有的公开文件验收，未重复下载全部大文件。空白 ZIP 首次部署仍需要网络和可用磁盘。</li>
+<li>本次未租用 Linux GPU 实例，也未测纯 CPU。云端脚本和连接流程已提供，云端实际速度、显存阈值和平台兼容性仍需用接收方的实例验证。文档中的其他配置档位均为估算。</li>
+<li>分段验证覆盖 215 字、两段及第 2 段重生。超长文的总耗时、其他语料和音色相似度未作为本次实测结论。</li>
+<li>自动质检通过不等于主观质量通过。短句转写把同音开头识别成另一写法，首段长稿也有少量转写差异，均已留下人工试听提示。</li>
+</ul>
+<h3>Windows 安装与打开回归验收</h3>
+<ul>
+<li>在 Windows 命令解释器中复现旧版批处理把中文提示误当作命令。修正版的批处理使用 ASCII 和 CRLF，中文安装提示由 PowerShell 输出。未完整解压和未安装时也能看到提示。</li>
+<li>在模板正式目录用修复后的 <code>install.bat</code> 重跑安装，以本机公开缓存完成依赖和 GPU 检测。安装日志记录本次实际结果。</li>
+<li>验证 8765 已占用时，<code>start.bat</code> 自动在 8766 启动通用实例。二次执行复用同一个实例。工作台、使用手册、技术与许可证页面均响应成功。</li>
+<li>重新生成离线 HTML 和公开 ZIP，在浏览器中实测云算力教程跳转，并检查两份 HTML 的本地链接以及空白压缩包完整性。</li>
+</ul>
+</section></main></body></html>
